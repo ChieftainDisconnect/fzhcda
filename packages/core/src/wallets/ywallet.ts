@@ -1,0 +1,40 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+import { ZcashWallet, WalletSession, SendPaymentParams, SendPaymentResult } from '../types';
+import { generateZip321Uri } from '../zip321';
+
+export const ywallet: ZcashWallet = {
+  id: 'ywallet',
+  name: 'Ywallet',
+  icon: 'Y',
+  description: 'Fast-syncing multi-platform shielded wallet for mobile & desktop',
+  category: 'mobile',
+  downloadUrl: 'https://ywallet.app/',
+  isAvailable: () => true,
+
+  connect: async (options): Promise<WalletSession> => {
+    return {
+      connected: true,
+      network: options?.network || 'mainnet',
+      walletId: 'ywallet',
+    };
+  },
+
+  sendPayment: async (params: SendPaymentParams): Promise<SendPaymentResult> => {
+    const rawUri = generateZip321Uri({
+      address: params.recipient,
+      amount: params.amount,
+      memo: params.memo,
+      message: params.message,
+    });
+
+    if (typeof window !== 'undefined') {
+      window.location.href = rawUri;
+    }
+
+    return {
+      txId: '',
+      submitted: false,
+      rawUri,
+    };
+  },
+};

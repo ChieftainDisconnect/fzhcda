@@ -1,0 +1,347 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.font-inscription,
+h1,
+h2,
+h3 {
+  font-family: var(--font-inscription), Georgia, serif;
+  text-wrap: balance;
+}
+
+:root {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --primary: #3ecf8e;
+  --primary-deep: #24b47e;
+  --canvas-night: #121215;
+  --surface: #18181b;
+  --surface-border: #27272a;
+  --wallet-card-background: #111114;
+}
+
+html.dark {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --canvas-night: #121215;
+  --surface: #18181b;
+  --surface-border: #27272a;
+}
+
+html.light {
+  --background: #f5f2e9;
+  --foreground: #27251f;
+  --canvas-night: #fffdf8;
+  --surface: #fffdf8;
+  --surface-border: #d4cec0;
+  --surface-raised: #eeeae0;
+  --surface-inset: #e7e2d7;
+  --muted: #635f55;
+  --accent-ink: #087451;
+  --wallet-card-background: #fffdf8;
+}
+
+.wallet-kit-card {
+  background-color: var(--wallet-card-background);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family:
+    var(--font-secondary),
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+html.light {
+  color-scheme: light;
+}
+
+/* Theme bridge for the existing utility palette across all routes and sections. */
+html.light body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+html.light [class~='bg-[#09090b]'],
+html.light [class~='bg-[#0c0c0e]'],
+html.light [class~='bg-[#0c0c0f]'],
+html.light [class~='bg-[#0d0d10]'],
+html.light [class~='bg-[#0f0f12]'],
+html.light [class~='bg-[#101013]'],
+html.light [class~='bg-[#111114]'],
+html.light [class~='bg-[#121216]'],
+html.light [class~='bg-[#121215]'],
+html.light [class~='bg-zinc-950'],
+html.light [class~='bg-zinc-950/60'],
+html.light [class~='bg-zinc-950/85'],
+html.light [class~='bg-zinc-950/95'] {
+  background-color: var(--background) !important;
+  background-image: none !important;
+}
+
+html.light [class~='bg-[#0e0e12]'],
+html.light [class~='bg-[#141418]'],
+html.light [class~='bg-zinc-900'],
+html.light [class~='bg-zinc-900/60'],
+html.light [class~='bg-zinc-850'],
+html.light [class~='bg-zinc-800'],
+html.light [class~='bg-zinc-800/30'],
+html.light [class~='bg-zinc-800/40'],
+html.light [class~='bg-zinc-800/60'],
+html.light [class~='bg-zinc-800/80'],
+html.light [class~='bg-zinc-700'] {
+  background-color: var(--surface-raised) !important;
+  background-image: none !important;
+}
+
+html.light [class~='bg-[#1f1f1f]'],
+html.light [class~='bg-[#202020]'],
+html.light [class~='bg-[#262626]'] {
+  background-color: var(--surface-inset) !important;
+  background-image: none !important;
+}
+
+html.light [class~='text-white'],
+html.light [class~='text-zinc-100'],
+html.light [class~='text-zinc-200'],
+html.light [class~='text-zinc-300'],
+html.light [class*='text-[#f4f4f5]'] {
+  color: var(--foreground) !important;
+}
+
+html.light [class~='text-zinc-400'],
+html.light [class~='text-zinc-500'],
+html.light [class~='text-zinc-600'] {
+  color: var(--muted) !important;
+}
+
+html.light [class*='dark:text-white'],
+html.light [class*='dark:text-zinc-100'],
+html.light [class*='dark:text-zinc-200'],
+html.light [class*='dark:text-zinc-300'] {
+  color: var(--foreground) !important;
+}
+
+html.light [class*='dark:text-zinc-400'],
+html.light [class*='dark:text-zinc-500'] {
+  color: var(--muted) !important;
+}
+
+html.light [class~='border-zinc-800'],
+html.light [class~='border-zinc-800/50'],
+html.light [class~='border-zinc-800/60'],
+html.light [class~='border-zinc-800/80'],
+html.light [class~='border-zinc-700'],
+html.light [class~='border-zinc-700/80'],
+html.light [class~='border-zinc-600'],
+html.light [class~='border-zinc-500'],
+html.light [class~='border-[#1a1a1e]'],
+html.light [class~='border-[#262626]'],
+html.light [class~='border-[#2b2b2b]'],
+html.light [class~='border-emerald-500'],
+html.light [class~='border-emerald-500/20'],
+html.light [class~='border-emerald-500/25'],
+html.light [class~='border-emerald-500/30'],
+html.light [class~='border-emerald-500/40'],
+html.light [class~='border-emerald-500/50'],
+html.light [class~='border-emerald-500/60'] {
+  border-color: var(--surface-border) !important;
+}
+
+html.light [class~='text-emerald-300'],
+html.light [class~='text-emerald-400'],
+html.light [class~='text-emerald-400/90'],
+html.light [class~='text-emerald-500'],
+html.light [class~='text-[#3ecf8e]'],
+html.light [class~='text-[#24b47e]'] {
+  color: var(--accent-ink) !important;
+}
+
+html.light [class~='bg-emerald-950/30'],
+html.light [class~='bg-emerald-950/40'],
+html.light [class~='bg-emerald-950/60'],
+html.light [class~='bg-emerald-900/60'],
+html.light [class~='bg-emerald-500/10'],
+html.light [class~='bg-emerald-500/15'],
+html.light [class~='bg-emerald-500/20'],
+html.light [class~='bg-emerald-800'] {
+  background-color: #e2f1e8 !important;
+  background-image: none !important;
+}
+
+html.light [class~='border-emerald-800'],
+html.light [class~='border-emerald-800/60'] {
+  border-color: #a9cbb6 !important;
+}
+
+html.light [class*='text-emerald-100'],
+html.light [class*='text-emerald-200'] {
+  color: #315a44 !important;
+}
+
+html.light [class~='bg-amber-950/30'],
+html.light [class~='bg-amber-950/40'],
+html.light [class~='bg-amber-500/10'] {
+  background-color: #f4ead4 !important;
+}
+
+html.light [class~='border-amber-900'],
+html.light [class~='border-amber-800/40'],
+html.light [class~='border-amber-500/25'] {
+  border-color: #dfc99b !important;
+}
+
+html.light [class~='text-amber-100'],
+html.light [class~='text-amber-200'],
+html.light [class~='text-amber-300'],
+html.light [class~='text-amber-400'],
+html.light [class~='text-amber-600'] {
+  color: #725311 !important;
+}
+
+html.light [class~='bg-rose-950/60'],
+html.light [class~='bg-rose-500/10'] {
+  background-color: #f7e5e3 !important;
+}
+
+html.light [class~='border-rose-900'],
+html.light [class~='border-rose-500/20'] {
+  border-color: #e3bebb !important;
+}
+
+html.light [class~='text-rose-100'],
+html.light [class~='text-rose-200'],
+html.light [class~='text-rose-300'],
+html.light [class~='text-rose-400'],
+html.light [class~='text-rose-600'] {
+  color: #8e302b !important;
+}
+
+section[id],
+main[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #3ecf8e;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 0.375rem;
+  background: #3ecf8e;
+  padding: 0.75rem 1rem;
+  color: #09090b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Inscriptional display headings nod to Cicero. */
+.display-xxl {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .display-xxl {
+    font-size: 3.5rem;
+    letter-spacing: -0.045em;
+  }
+}
+
+@media (min-width: 768px) {
+  .display-xxl {
+    font-size: 4.5rem;
+    letter-spacing: -0.05em;
+  }
+}
+
+.display-xl {
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .display-xl {
+    font-size: 2.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+}
+
+.display-lg {
+  font-size: 1.625rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .display-lg {
+    font-size: 2.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Custom scrollbars for code blocks and overflow elements */
+pre::-webkit-scrollbar,
+div::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+pre::-webkit-scrollbar-thumb,
+div::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+pre::-webkit-scrollbar-track,
+div::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
